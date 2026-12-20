@@ -1,0 +1,344 @@
+{
+  "profile": {
+    "name": "Chetan Devkar",
+    "title": "Data Engineer | Python | SQL | PySpark | AWS | Databricks",
+    "tagline": "I am a Data Engineer with hands-on industry internship experience in data engineering, data processing and analytics. I work with Python, SQL, PySpark, AWS and Databricks to build data pipelines, process large datasets and transform raw data into meaningful insights.",
+    "about": "Data Engineer with internship experience at 2GBR Software Pvt. Ltd., specializing in data engineering, data processing and analytics. I develop data pipelines on Databricks and perform data extraction, cleaning, validation and transformation using Python and SQL. I contributed to a real-world healthcare data project and have additional experience in machine learning, deep learning research and academic publication. I'm interested in building scalable data pipelines, reliable data processing systems and data-driven solutions.",
+    "email": "chetandevkar.engg@gmail.com",
+    "phone": "8788025768",
+    "location": "Pune, Maharashtra, India",
+    "availability": "Available for opportunities",
+    "resume": "/files/Resume.pdf",
+    "github": "https://github.com/ChetanDevkar",
+    "linkedin": "https://www.linkedin.com/in/chetan-devkar-3a80bb287/",
+    "leetcode": "https://leetcode.com/u/ChetanDevkar/",
+    "photo": "/images/profile.png",
+    "stats": [
+      {
+        "v": "250,000+",
+        "l": "records processed"
+      },
+      {
+        "v": "8.45/10",
+        "l": "last semester CGPA"
+      },
+      {
+        "v": "2026",
+        "l": "published research paper"
+      }
+    ]
+  },
+  "experience": [
+    {
+      "id": "e1",
+      "role": "Data Engineer Intern",
+      "company": "2GBR Software Pvt Ltd, Pune",
+      "period": "07/2026 – Present",
+      "points": [
+        "Processed datasets containing up to 250,000+ records: extraction, cleaning, validation, transformation and analysis",
+        "Developed and configured end-to-end data pipelines using AWS Databricks to extract, process and transfer data between source and target systems",
+        "Used Python and SQL for multi-source data extraction, querying, transformation and analytical operations",
+        "Performed EDA, data manipulation and visualization using Pandas, NumPy and Matplotlib",
+        "Contributed to the Regis Healthcare project: data quality assessment, preprocessing, machine learning dataset preparation and cross-functional collaboration on product analysis"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "p1",
+      "title": "Regis Healthcare – Data Engineering (Internship)",
+      "desc": "Worked on data for Regis Healthcare, one of Australia's largest aged care providers, serving over 6,000 Australians.",
+      "points": [
+        "Validated raw data quality and transformed data using SQL",
+        "Found new data sources and checked their accuracy",
+        "Cleaned and pre-processed data, identified outliers and prepared datasets for machine learning",
+        "Performed EDA and statistical analysis to find insights and patterns"
+      ],
+      "tech": [
+        "Python",
+        "SQL",
+        "PostgreSQL",
+        "AWS",
+        "Pandas",
+        "NumPy",
+        "Matplotlib",
+        "Git"
+      ],
+      "github": "",
+      "demo": "",
+      "image": ""
+    },
+    {
+      "id": "p2",
+      "title": "AI-Based Stroke Detection Using CT Brain Images",
+      "desc": "Academic project: EfficientNetB0 transfer learning to classify 224×224 brain CT scans as Normal or Stroke, reaching 75.07% test accuracy.",
+      "points": [
+        "Evaluated with confusion matrix, ROC curve and evaluation report",
+        "Grad-CAM heatmaps show which regions influenced each prediction",
+        "Streamlit app: upload a CT image, get a prediction with confidence score",
+        "Separate training, evaluation and prediction modules; train/validation/test split"
+      ],
+      "tech": [
+        "Python",
+        "TensorFlow/Keras",
+        "EfficientNetB0",
+        "OpenCV",
+        "scikit-learn",
+        "Streamlit"
+      ],
+      "github": "",
+      "demo": "",
+      "image": ""
+    },
+    {
+      "id": "p3",
+      "title": "Storynet",
+      "desc": "Story-sharing web platform to inspire users, with secure story submission and display.",
+      "points": [],
+      "tech": [
+        "Node.js",
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "github": "https://github.com/ChetanDevkar/Storynet",
+      "demo": "https://chetandevkar.github.io/Storynet/",
+      "image": "/images/storynet.png"
+    }
+  ],
+  "skills": [
+    {
+      "id": "s0",
+      "category": "Programming",
+      "name": "Python"
+    },
+    {
+      "id": "s1",
+      "category": "Programming",
+      "name": "SQL"
+    },
+    {
+      "id": "s2",
+      "category": "Programming",
+      "name": "Java"
+    },
+    {
+      "id": "s3",
+      "category": "Big Data & Pipelines",
+      "name": "PySpark"
+    },
+    {
+      "id": "s4",
+      "category": "Big Data & Pipelines",
+      "name": "AWS Databricks"
+    },
+    {
+      "id": "s5",
+      "category": "AWS",
+      "name": "S3"
+    },
+    {
+      "id": "s6",
+      "category": "AWS",
+      "name": "Glue"
+    },
+    {
+      "id": "s7",
+      "category": "AWS",
+      "name": "Athena"
+    },
+    {
+      "id": "s8",
+      "category": "AWS",
+      "name": "EMR"
+    },
+    {
+      "id": "s9",
+      "category": "AWS",
+      "name": "Redshift"
+    },
+    {
+      "id": "s10",
+      "category": "Databases",
+      "name": "MySQL"
+    },
+    {
+      "id": "s11",
+      "category": "Databases",
+      "name": "SQL Server"
+    },
+    {
+      "id": "s12",
+      "category": "Databases",
+      "name": "DB2"
+    },
+    {
+      "id": "s13",
+      "category": "Databases",
+      "name": "PostgreSQL"
+    },
+    {
+      "id": "s14",
+      "category": "Python Libraries",
+      "name": "Pandas"
+    },
+    {
+      "id": "s15",
+      "category": "Python Libraries",
+      "name": "NumPy"
+    },
+    {
+      "id": "s16",
+      "category": "Python Libraries",
+      "name": "scikit-learn"
+    },
+    {
+      "id": "s17",
+      "category": "Visualization",
+      "name": "Matplotlib"
+    },
+    {
+      "id": "s18",
+      "category": "Visualization",
+      "name": "Seaborn"
+    },
+    {
+      "id": "s19",
+      "category": "Visualization",
+      "name": "Power BI"
+    },
+    {
+      "id": "s20",
+      "category": "Machine Learning",
+      "name": "Linear Regression"
+    },
+    {
+      "id": "s21",
+      "category": "Machine Learning",
+      "name": "Logistic Regression"
+    },
+    {
+      "id": "s22",
+      "category": "Web & Frameworks",
+      "name": "Django"
+    },
+    {
+      "id": "s23",
+      "category": "Web & Frameworks",
+      "name": "Django REST Framework"
+    },
+    {
+      "id": "s24",
+      "category": "Web & Frameworks",
+      "name": "HTML"
+    },
+    {
+      "id": "s25",
+      "category": "Web & Frameworks",
+      "name": "CSS"
+    },
+    {
+      "id": "s26",
+      "category": "Web & Frameworks",
+      "name": "JavaScript"
+    },
+    {
+      "id": "s27",
+      "category": "Tools & Methodology",
+      "name": "Git"
+    },
+    {
+      "id": "s28",
+      "category": "Tools & Methodology",
+      "name": "GitHub"
+    },
+    {
+      "id": "s29",
+      "category": "Tools & Methodology",
+      "name": "Azure DevOps"
+    },
+    {
+      "id": "s30",
+      "category": "Tools & Methodology",
+      "name": "Jupyter Notebook"
+    },
+    {
+      "id": "s31",
+      "category": "Tools & Methodology",
+      "name": "VS Code"
+    },
+    {
+      "id": "s32",
+      "category": "Tools & Methodology",
+      "name": "PyCharm"
+    },
+    {
+      "id": "s33",
+      "category": "Tools & Methodology",
+      "name": "Agile Scrum"
+    }
+  ],
+  "education": [
+    {
+      "id": "d1",
+      "degree": "B.Tech, Computer Engineering",
+      "school": "Sandip Institute of Technology and Research Centre (SITRC), Nashik · SPPU",
+      "period": "Expected 06/2027",
+      "note": "Last semester CGPA: 8.45/10"
+    },
+    {
+      "id": "d2",
+      "degree": "HSC",
+      "school": "Maharashtra State Board",
+      "period": "02/2023",
+      "note": "83%"
+    },
+    {
+      "id": "d3",
+      "degree": "SSC",
+      "school": "Maharashtra State Board",
+      "period": "02/2021",
+      "note": "88%"
+    }
+  ],
+  "certificates": [
+    {
+      "id": "c1",
+      "name": "AI – Data Engineering Analyst",
+      "issuer": "Skill India / NASSCOM",
+      "date": ""
+    },
+    {
+      "id": "c2",
+      "name": "Deloitte Data Analytics Job Simulation",
+      "issuer": "Deloitte / Forage",
+      "date": ""
+    },
+    {
+      "id": "c3",
+      "name": "Learning SQL Programming",
+      "issuer": "LinkedIn Learning",
+      "date": ""
+    }
+  ],
+  "achievements": [
+    {
+      "id": "a1",
+      "title": "Publication: A Comprehensive Review of Deep Learning Techniques for Stroke Detection Using CT Brain Neuroimages",
+      "detail": "International Journal on Theoretical and Applied Research in Mechanical Engineering, Vol. 15, Issue 1, 2026. ISSN 2319-3182.",
+      "date": "10/2026"
+    },
+    {
+      "id": "a2",
+      "title": "Runner-Up – SUNHACKS",
+      "detail": "National-level hackathon.",
+      "date": ""
+    },
+    {
+      "id": "a3",
+      "title": "Core Team Member – CESA",
+      "detail": "Contributed to planning and organizing technical events.",
+      "date": ""
+    }
+  ]
+}

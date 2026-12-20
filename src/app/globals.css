@@ -1,0 +1,17 @@
+@import "tailwindcss";
+:root { --bg:#07080d; --fg:#e8ebf2; --card:rgba(255,255,255,.04); --line:rgba(255,255,255,.09); --muted:#9aa3b2; --a:#8b5cf6; --b:#22d3ee; --chip:rgba(255,255,255,.05); --chipfg:#cfd6e4; }
+[data-theme="light"] { --bg:#f6f7fb; --fg:#12141c; --card:rgba(255,255,255,.85); --line:rgba(0,0,0,.1); --muted:#586174; --b:#0e7490; --chip:rgba(0,0,0,.05); --chipfg:#2b3242; }
+body { background:var(--bg); color:var(--fg); font-family:var(--font-geist-sans),system-ui,sans-serif; background-image:radial-gradient(60rem 30rem at 80% -10%,rgba(139,92,246,.18),transparent),radial-gradient(50rem 28rem at -10% 20%,rgba(34,211,238,.12),transparent); background-attachment:fixed; }
+html { scroll-behavior:smooth; }
+.nav-bar { background:color-mix(in srgb,var(--bg) 70%,transparent); }
+.grad { background:linear-gradient(90deg,var(--a),var(--b)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:1rem; backdrop-filter:blur(8px); transition:transform .25s,border-color .25s; }
+.card:hover { transform:translateY(-4px); border-color:rgba(139,92,246,.5); }
+.chip { font-size:.75rem; padding:.25rem .6rem; border-radius:999px; border:1px solid var(--line); background:var(--chip); color:var(--chipfg); }
+.btn { display:inline-block; padding:.6rem 1.3rem; border-radius:.7rem; font-weight:600; transition:.2s; }
+.btn-p { background:linear-gradient(90deg,var(--a),var(--b)); color:#07080d; }
+.btn-p:hover { filter:brightness(1.1); transform:translateY(-1px); }
+.btn-o { border:1px solid var(--line); } .btn-o:hover { border-color:var(--b); color:var(--b); }
+.reveal { animation:up .7s both; } @keyframes up { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:none} }
+.inp { width:100%; background:var(--chip); border:1px solid var(--line); border-radius:.6rem; padding:.55rem .8rem; outline:none; } .inp:focus { border-color:var(--b); }
+@media (prefers-reduced-motion:reduce) { .reveal{animation:none} html{scroll-behavior:auto} .card,.btn{transition:none} .card:hover{transform:none} }
