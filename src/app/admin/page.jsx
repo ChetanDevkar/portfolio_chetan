@@ -6,7 +6,7 @@ const C = {
   education: { label: "Education", f: [["degree", "Degree"], ["school", "School"], ["period", "Period"], ["note", "Details", "area"]], show: "degree" },
   experience: { label: "Experience", f: [["role", "Role"], ["company", "Company"], ["period", "Period"], ["points", "Highlights (one per line)", "lines"]], show: "role" },
   achievements: { label: "Achievement", f: [["title", "Title"], ["detail", "Details", "area"], ["date", "Date"]], show: "title" },
-  certificates: { label: "Certificate", f: [["name", "Name"], ["issuer", "Issuer"], ["date", "Date"]], show: "name" },
+  certificates: { label: "Certificate", f: [["name", "Name"], ["issuer", "Issuer"], ["date", "Date"], ["image", "Certificate image (upload or paste URL)"], ["url", "Verification URL (optional)"]], show: "name" },
 };
 function Up({ onUrl }) {
   const [st, setSt] = useState("");
@@ -46,14 +46,17 @@ function Add({ cfg, initial, onAdd, onCancel }) {
   );
 }
 export default function Admin() {
-  const [auth, setAuth] = useState(null), [email, setEmail] = useState(""), [pw, setPw] = useState(""), [data, setData] = useState(null), [tab, setTab] = useState("projects"), [msg, setMsg] = useState(""), [editing, setEditing] = useState(null);
-  const load = async () => setData(await (await fetch("/api/content")).json());
+  const [auth, setAuth] = useState(null), [email, setEmail] = useState(""), [pw, setPw] = useState(""), [data, setData] = useState(null), [tab, setTab] = useState("projects"), [msg, setMsg] = useState(""), [editing, setEditing] = useState(null), [dirty, setDirty] = useState(false);
+  const load = async () => setData(await (await fetch("/api/content", { cache: "no-store" })).json());
   useEffect(() => { fetch("/api/login").then((r) => r.json()).then((j) => { setAuth(j.ok); if (j.ok) load(); }); }, []);
   const login = async (e) => { e.preventDefault(); const r = await fetch("/api/login", { method: "POST", body: JSON.stringify({ email, password: pw }) }); if (r.ok) { setAuth(true); load(); } else setMsg("Wrong password"); };
+  useEffect(() => { if (!msg) return; const t = setTimeout(() => setMsg(""), 5000); return () => clearTimeout(t); }, [msg]);
   const save = async (next) => {
     setData(next);
     const r = await fetch("/api/content", { method: "PUT", body: JSON.stringify(next) });
-    setMsg(r.ok ? "Saved ✓" : "Save failed (are you logged in?)");
+    if (r.ok) { setDirty(false); setMsg("Saved ✓"); }
+    else if (r.status === 401) { setAuth(false); setMsg("Session expired. Please log in again."); }
+    else { const j = await r.json().catch(() => ({})); setMsg(j.error || "Save failed"); }
   };
   if (auth === null) return null;
   if (!auth) return (
@@ -72,6 +75,21 @@ export default function Admin() {
     </main>
   );
   const cfg = C[tab], list = data[tab];
+  const move = (i, to) => { const a = [...list]; const [x] = a.splice(i, 1); a.splice(to, 0, x); setData({ ...data, [tab]: a }); setDirty(true); };
+  const importRepos = async () => {
+    setMsg("Fetching your GitHub repositories…");
+    try {
+      const user = ((data.profile.github || "").split("github.com/")[1] || "ChetanDevkar").split("/")[0];
+      const r = await fetch(`https://api.github.com/users/${user}/repos?per_page=100&sort=pushed`);
+      if (!r.ok) throw new Error("GitHub returned " + r.status);
+      const have = new Set(data.projects.map((x) => (x.github || "").toLowerCase()));
+      const add = (await r.json()).filter((x) => !x.fork && !x.archived && x.name.toLowerCase() !== user.toLowerCase() && !have.has(x.html_url.toLowerCase()))
+        .map((x) => ({ id: Date.now().toString(36) + x.id, title: x.name.replace(/[-_]+/g, " "), desc: x.description || "", points: [], tech: [x.language, ...(x.topics || [])].filter(Boolean), github: x.html_url, demo: x.homepage || "", image: "" }));
+      if (!add.length) return setMsg("No new repositories to import");
+      await save({ ...data, projects: [...data.projects, ...add] });
+      setMsg(`Saved ✓ Imported ${add.length} projects. Use Edit to improve each description.`);
+    } catch (e) { setMsg("Import failed: " + e.message); }
+  };
   return (
     <main className="mx-auto max-w-3xl p-5">
       <div className="mb-6 flex items-center justify-between">
@@ -82,13 +100,27 @@ export default function Admin() {
       <div className="mb-5 flex flex-wrap gap-2">
         {[...Object.keys(C), "profile", "messages"].map((k) => <button key={k} onClick={() => { setTab(k); setEditing(null); }} className={`chip capitalize ${tab === k ? "!border-[var(--b)] !text-[var(--b)]" : ""}`}>{k}</button>)}
       </div>
+      {tab === "projects" && <button className="btn btn-o mb-4" onClick={importRepos}>Import projects from GitHub</button>}
       <Add key={editing?.id || tab} cfg={cfg} initial={editing} onCancel={() => setEditing(null)} onAdd={(it) => { save({ ...data, [tab]: editing ? list.map((x) => (x.id === it.id ? it : x)) : [...list, it] }); setEditing(null); }} />
-      <p className="my-3 text-sm text-emerald-400">{msg}</p>
+      <>
+        {msg && <div role="status" className={`fixed right-4 top-4 z-50 rounded-lg px-4 py-2 text-sm font-semibold shadow-lg ${msg.startsWith("Saved") ? "bg-emerald-500 text-black" : "bg-red-500 text-white"}`}>{msg}</div>}
+        {dirty && (
+          <div className="fixed inset-x-0 bottom-0 z-40 flex flex-wrap items-center justify-center gap-4 border-t border-[var(--line)] bg-[var(--bg)] p-4">
+            <span className="text-sm">You have unsaved changes</span>
+            <button className="btn btn-p" onClick={() => save(data)}>Save changes</button>
+            <button className="btn btn-o" onClick={() => { load(); setDirty(false); setMsg(""); }}>Discard</button>
+          </div>
+        )}
+      </>
       <ul className="space-y-2">
-        {list.map((it) => (
+        {list.map((it, i) => (
           <li key={it.id} className="card flex items-center justify-between px-4 py-3">
             <span>{it[cfg.show]}{it.category ? <span className="text-[var(--muted)]"> · {it.category}</span> : null}</span>
-            <span className="flex gap-4"><button className="text-sm text-[var(--b)]" onClick={() => { setEditing(it); window.scrollTo(0, 0); }}>Edit</button><button className="text-sm text-red-400" onClick={() => confirm("Delete?") && save({ ...data, [tab]: list.filter((x) => x.id !== it.id) })}>Delete</button></span>
+            <span className="flex items-center gap-3">
+              {i > 0 && <button title="Move to top" className="text-sm text-[var(--muted)] hover:text-[var(--fg)]" onClick={() => move(i, 0)}>Top</button>}
+              {i > 0 && <button title="Move up" aria-label="Move up" className="text-sm text-[var(--muted)] hover:text-[var(--fg)]" onClick={() => move(i, i - 1)}>↑</button>}
+              {i < list.length - 1 && <button title="Move down" aria-label="Move down" className="text-sm text-[var(--muted)] hover:text-[var(--fg)]" onClick={() => move(i, i + 1)}>↓</button>}
+              <button className="text-sm text-[var(--b)]" onClick={() => { setEditing(it); window.scrollTo(0, 0); }}>Edit</button><button className="text-sm text-red-400" onClick={() => confirm("Delete?") && save({ ...data, [tab]: list.filter((x) => x.id !== it.id) })}>Delete</button></span>
           </li>
         ))}
       </ul>

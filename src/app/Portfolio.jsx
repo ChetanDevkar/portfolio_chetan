@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 const Sec = ({ id, title, children }) => (
   <section id={id} className="mx-auto max-w-6xl px-5 py-20">
     <h2 className="mb-10 text-3xl font-bold tracking-tight md:text-4xl"><span className="grad">{title}</span></h2>
@@ -10,6 +10,9 @@ export default function Portfolio({ data }) {
   const { profile: p, experience, projects, skills, education, certificates, achievements } = data;
   const groups = skills.reduce((a, s) => ((a[s.category] ||= []).push(s.name), a), {});
   const toggle = () => { const t = document.documentElement.dataset.theme === "light" ? "dark" : "light"; document.documentElement.dataset.theme = t; try { localStorage.setItem("theme", t); } catch {} };
+  const subject = "Data Engineer opportunity";
+  const mail = `mailto:${p.email}?subject=${encodeURIComponent(subject)}`;
+  const gmail = `https://mail.google.com/mail/?view=cm&fs=1&to=${p.email}&su=${encodeURIComponent(subject)}`;
   const nav = ["about", "experience", "projects", "skills", "education", "achievements", "contact"];
   return (
     <main>
@@ -30,7 +33,7 @@ export default function Portfolio({ data }) {
           <h2 className="mt-3 font-mono text-sm text-[var(--b)] md:text-base">{p.title}</h2>
           <p className="mt-5 max-w-2xl text-[var(--muted)]">{p.tagline}</p>
           <div className="mt-7 flex flex-wrap gap-3">
-            <a href="#contact" className="btn btn-p">Contact me</a>
+            <a href={mail} className="btn btn-p">Contact me</a>
             <a href={p.resume} download className="btn btn-o">Download résumé</a>
           </div>
           <div className="mt-6 flex gap-5 text-sm text-[var(--muted)]">
@@ -109,14 +112,7 @@ export default function Portfolio({ data }) {
               </div>
             ))}
           </div>
-          <div className="space-y-4">
-            {certificates.map((c) => (
-              <div key={c.id} className="card p-5">
-                <h3 className="font-semibold">{c.name}</h3>
-                <p className="text-sm text-[var(--muted)]">{c.issuer} · {c.date}</p>
-              </div>
-            ))}
-          </div>
+          <Certs items={certificates} />
         </div>
       </Sec>
 
@@ -133,15 +129,13 @@ export default function Portfolio({ data }) {
       </Sec>
 
       <Sec id="contact" title="Get in touch">
-        <div className="grid gap-6 md:grid-cols-2">
-          <div className="card p-8">
-            <p className="text-lg text-[var(--muted)]">Open to data engineering opportunities. Let's talk.</p>
-            <div className="mt-5 space-y-2 text-[var(--muted)]">
-              <p><a className="text-[var(--b)] hover:underline" href={`mailto:${p.email}`}>{p.email}</a></p>
-              {p.phone && <p>{p.phone}</p>}<p>{p.location}</p>
-            </div>
+        <div className="card p-8 text-center">
+          <p className="mx-auto max-w-xl text-lg text-[var(--muted)]">Open to Data Engineer opportunities. The quickest way to reach me is email.</p>
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+            <a href={mail} className="btn btn-p">✉️ Send me an email</a>
+            <a href={gmail} target="_blank" rel="noopener noreferrer" className="btn btn-o">Open in Gmail</a>
           </div>
-          <ContactForm />
+          <p className="mt-5 text-sm text-[var(--muted)]">{p.email}{p.location ? ` · ${p.location}` : ""}</p>
         </div>
       </Sec>
 
@@ -152,23 +146,38 @@ export default function Portfolio({ data }) {
   );
 }
 
-function ContactForm() {
-  const [st, setSt] = useState("");
-  const submit = async (e) => {
-    e.preventDefault(); const f = e.currentTarget; setSt("Sending…");
-    const r = await fetch("/api/messages", { method: "POST", body: JSON.stringify(Object.fromEntries(new FormData(f))) });
-    const j = await r.json().catch(() => ({}));
-    if (r.ok) { setSt("Message sent ✓"); f.reset(); } else setSt(j.error || "Something went wrong");
-  };
+function Certs({ items }) {
+  const [open, setOpen] = useState(null);
+  useEffect(() => {
+    const k = (e) => e.key === "Escape" && setOpen(null);
+    window.addEventListener("keydown", k);
+    return () => window.removeEventListener("keydown", k);
+  }, []);
+  const isPdf = (u) => /\.pdf($|\?)/i.test(u || "");
   return (
-    <form onSubmit={submit} className="card grid gap-3 p-6">
-      <input name="name" required maxLength={100} placeholder="Name" className="inp" />
-      <input name="email" type="email" required maxLength={200} placeholder="Email" className="inp" />
-      <input name="subject" maxLength={150} placeholder="Subject" className="inp" />
-      <textarea name="message" required minLength={5} maxLength={4000} rows={4} placeholder="Message" className="inp" />
-      <input name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
-      <button className="btn btn-p justify-self-start">Send message</button>
-      <p className="text-sm text-[var(--muted)]" role="status">{st}</p>
-    </form>
+    <div className="space-y-4">
+      {items.map((c) => (
+        <div key={c.id} className="card p-5">
+          {c.image && !isPdf(c.image) && (
+            <button type="button" onClick={() => setOpen(c)} aria-label={`View ${c.name} certificate`} className="mb-3 block w-full cursor-zoom-in overflow-hidden rounded-lg border border-[var(--line)]">
+              <img src={c.image} alt={`${c.name} certificate`} loading="lazy" className="h-36 w-full object-cover object-top" />
+            </button>
+          )}
+          <h3 className="font-semibold">{c.name}</h3>
+          <p className="text-sm text-[var(--muted)]">{c.issuer}{c.date ? ` · ${c.date}` : ""}</p>
+          <div className="mt-2 flex gap-4 text-sm">
+            {c.image && !isPdf(c.image) && <button type="button" onClick={() => setOpen(c)} className="text-[var(--b)] hover:underline">View certificate</button>}
+            {c.image && isPdf(c.image) && <a href={c.image} target="_blank" rel="noopener noreferrer" className="text-[var(--b)] hover:underline">View certificate (PDF) ↗</a>}
+            {c.url && <a href={c.url} target="_blank" rel="noopener noreferrer" className="text-[var(--b)] hover:underline">Verify ↗</a>}
+          </div>
+        </div>
+      ))}
+      {open && (
+        <div role="dialog" aria-modal="true" aria-label={open.name} className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4" onClick={() => setOpen(null)}>
+          <button type="button" aria-label="Close" onClick={() => setOpen(null)} className="absolute right-4 top-4 rounded-full bg-white/15 px-3 py-1 text-white">✕</button>
+          <img src={open.image} alt={`${open.name} certificate`} className="max-h-[90vh] max-w-full rounded-lg object-contain" onClick={(e) => e.stopPropagation()} />
+        </div>
+      )}
+    </div>
   );
 }
