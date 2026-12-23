@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 const C = {
   projects: { label: "Project", f: [["title", "Title"], ["desc", "Description", "area"], ["tech", "Tech (comma separated)", "list"], ["github", "GitHub URL"], ["demo", "Live demo URL"], ["points", "Key contributions (one per line)", "lines"], ["image", "Image path or URL (e.g. /images/x.png)"]], show: "title" },
   skills: { label: "Skill", f: [["category", "Category (e.g. Languages)"], ["name", "Skill name"]], show: "name" },
-  education: { label: "Education", f: [["degree", "Degree"], ["school", "School"], ["period", "Period"], ["note", "Details", "area"]], show: "degree" },
+  education: { label: "Education", f: [["degree", "Degree"], ["school", "School"], ["period", "Period"], ["note", "Details", "area"], ["image", "Certificate / marksheet image (upload or paste URL)"]], show: "degree" },
   experience: { label: "Experience", f: [["role", "Role"], ["company", "Company"], ["period", "Period"], ["points", "Highlights (one per line)", "lines"]], show: "role" },
   achievements: { label: "Achievement", f: [["title", "Title"], ["detail", "Details", "area"], ["date", "Date"]], show: "title" },
   certificates: { label: "Certificate", f: [["name", "Name"], ["issuer", "Issuer"], ["date", "Date"], ["image", "Certificate image (upload or paste URL)"], ["url", "Verification URL (optional)"]], show: "name" },

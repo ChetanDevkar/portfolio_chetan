@@ -103,15 +103,7 @@ export default function Portfolio({ data }) {
 
       <Sec id="education" title="Education & Certificates">
         <div className="grid gap-6 md:grid-cols-2">
-          <div className="space-y-4">
-            {education.map((d) => (
-              <div key={d.id} className="card p-6">
-                <h3 className="text-lg font-semibold">{d.degree}</h3>
-                <p className="text-[var(--b)]">{d.school} <span className="font-mono text-xs text-[var(--muted)]">· {d.period}</span></p>
-                <p className="mt-2 text-sm text-[var(--muted)]">{d.note}</p>
-              </div>
-            ))}
-          </div>
+          <Certs label="View document" items={education.map((d) => ({ id: d.id, name: d.degree, issuer: d.school, date: d.period, note: d.note, image: d.image }))} />
           <Certs items={certificates} />
         </div>
       </Sec>
@@ -146,7 +138,7 @@ export default function Portfolio({ data }) {
   );
 }
 
-function Certs({ items }) {
+function Certs({ items, label = "View certificate" }) {
   const [open, setOpen] = useState(null);
   useEffect(() => {
     const k = (e) => e.key === "Escape" && setOpen(null);
@@ -165,8 +157,9 @@ function Certs({ items }) {
           )}
           <h3 className="font-semibold">{c.name}</h3>
           <p className="text-sm text-[var(--muted)]">{c.issuer}{c.date ? ` · ${c.date}` : ""}</p>
+          {c.note && <p className="mt-1 text-sm text-[var(--muted)]">{c.note}</p>}
           <div className="mt-2 flex gap-4 text-sm">
-            {c.image && !isPdf(c.image) && <button type="button" onClick={() => setOpen(c)} className="text-[var(--b)] hover:underline">View certificate</button>}
+            {c.image && !isPdf(c.image) && <button type="button" onClick={() => setOpen(c)} className="text-[var(--b)] hover:underline">{label}</button>}
             {c.image && isPdf(c.image) && <a href={c.image} target="_blank" rel="noopener noreferrer" className="text-[var(--b)] hover:underline">View certificate (PDF) ↗</a>}
             {c.url && <a href={c.url} target="_blank" rel="noopener noreferrer" className="text-[var(--b)] hover:underline">Verify ↗</a>}
           </div>
