@@ -3,8 +3,8 @@ import { useEffect, useState } from "react";
 const C = {
   projects: { label: "Project", f: [["title", "Title"], ["desc", "Description", "area"], ["tech", "Tech (comma separated)", "list"], ["github", "GitHub URL"], ["demo", "Live demo URL"], ["points", "Key contributions (one per line)", "lines"], ["image", "Image path or URL (e.g. /images/x.png)"]], show: "title" },
   skills: { label: "Skill", f: [["category", "Category (e.g. Languages)"], ["name", "Skill name"]], show: "name" },
-  education: { label: "Education", f: [["degree", "Degree"], ["school", "School"], ["period", "Period"], ["note", "Details", "area"]], show: "degree" },
-  experience: { label: "Experience", f: [["role", "Role"], ["company", "Company"], ["period", "Period"], ["points", "Highlights (one per line)", "lines"]], show: "role" },
+  education: { label: "Education", f: [["degree", "Degree"], ["school", "School"], ["period", "Period"], ["note", "Details", "area"], ["image", "Certificate / marksheet image (upload or paste URL)"]], show: "degree" },
+  experience: { label: "Experience", f: [["role", "Role"], ["company", "Company"], ["period", "Period"], ["points", "Highlights (one per line)", "lines"], ["certificate", "Certificate (upload or paste URL)"]], show: "role" },
   achievements: { label: "Achievement", f: [["title", "Title"], ["detail", "Details", "area"], ["date", "Date"]], show: "title" },
   certificates: { label: "Certificate", f: [["name", "Name"], ["issuer", "Issuer"], ["date", "Date"], ["image", "Certificate image (upload or paste URL)"], ["url", "Verification URL (optional)"]], show: "name" },
 };
@@ -35,7 +35,7 @@ function Add({ cfg, initial, onAdd, onCancel }) {
           {t === "area" || t === "lines"
             ? <textarea className="inp" rows={3} placeholder={l} value={v[k] || ""} onChange={(e) => setV({ ...v, [k]: e.target.value })} />
             : <input className="inp" placeholder={l} value={v[k] || ""} onChange={(e) => setV({ ...v, [k]: e.target.value })} required={k === cfg.show} />}
-          {k === "image" && <Up onUrl={(u) => setV({ ...v, image: u })} />}
+          {(k === "image" || k === "certificate") && <Up onUrl={(u) => setV((cur) => ({ ...cur, [k]: u }))} />}
         </div>
       ))}
       <div className="flex gap-3">
