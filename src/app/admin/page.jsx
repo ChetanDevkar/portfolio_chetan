@@ -72,6 +72,7 @@ export default function Admin() {
     </main>
   );
   const cfg = C[tab], list = data[tab];
+  const move = (i, to) => { const a = [...list]; const [x] = a.splice(i, 1); a.splice(to, 0, x); save({ ...data, [tab]: a }); };
   return (
     <main className="mx-auto max-w-3xl p-5">
       <div className="mb-6 flex items-center justify-between">
@@ -85,10 +86,14 @@ export default function Admin() {
       <Add key={editing?.id || tab} cfg={cfg} initial={editing} onCancel={() => setEditing(null)} onAdd={(it) => { save({ ...data, [tab]: editing ? list.map((x) => (x.id === it.id ? it : x)) : [...list, it] }); setEditing(null); }} />
       <p className="my-3 text-sm text-emerald-400">{msg}</p>
       <ul className="space-y-2">
-        {list.map((it) => (
+        {list.map((it, i) => (
           <li key={it.id} className="card flex items-center justify-between px-4 py-3">
             <span>{it[cfg.show]}{it.category ? <span className="text-[var(--muted)]"> · {it.category}</span> : null}</span>
-            <span className="flex gap-4"><button className="text-sm text-[var(--b)]" onClick={() => { setEditing(it); window.scrollTo(0, 0); }}>Edit</button><button className="text-sm text-red-400" onClick={() => confirm("Delete?") && save({ ...data, [tab]: list.filter((x) => x.id !== it.id) })}>Delete</button></span>
+            <span className="flex items-center gap-3">
+              {i > 0 && <button title="Move to top" className="text-sm text-[var(--muted)] hover:text-[var(--fg)]" onClick={() => move(i, 0)}>Top</button>}
+              {i > 0 && <button title="Move up" aria-label="Move up" className="text-sm text-[var(--muted)] hover:text-[var(--fg)]" onClick={() => move(i, i - 1)}>↑</button>}
+              {i < list.length - 1 && <button title="Move down" aria-label="Move down" className="text-sm text-[var(--muted)] hover:text-[var(--fg)]" onClick={() => move(i, i + 1)}>↓</button>}
+              <button className="text-sm text-[var(--b)]" onClick={() => { setEditing(it); window.scrollTo(0, 0); }}>Edit</button><button className="text-sm text-red-400" onClick={() => confirm("Delete?") && save({ ...data, [tab]: list.filter((x) => x.id !== it.id) })}>Delete</button></span>
           </li>
         ))}
       </ul>
