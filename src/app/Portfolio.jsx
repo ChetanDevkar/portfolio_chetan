@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 const Sec = ({ id, title, children }) => (
   <section id={id} className="mx-auto max-w-6xl px-5 py-20">
     <h2 className="mb-10 text-3xl font-bold tracking-tight md:text-4xl"><span className="grad">{title}</span></h2>
@@ -65,6 +66,7 @@ export default function Portfolio({ data }) {
                 <span className="font-mono text-xs text-[var(--muted)]">{e.period}</span>
               </div>
               <ul className="mt-3 list-disc space-y-1 pl-5 text-[var(--muted)]">{e.points.map((x, i) => <li key={i}>{x}</li>)}</ul>
+              {e.certificate && <div className="mt-3"><SeeCert src={e.certificate} name={e.role} /></div>}
             </li>
           ))}
         </ol>
@@ -103,15 +105,7 @@ export default function Portfolio({ data }) {
 
       <Sec id="education" title="Education & Certificates">
         <div className="grid gap-6 md:grid-cols-2">
-          <div className="space-y-4">
-            {education.map((d) => (
-              <div key={d.id} className="card p-6">
-                <h3 className="text-lg font-semibold">{d.degree}</h3>
-                <p className="text-[var(--b)]">{d.school} <span className="font-mono text-xs text-[var(--muted)]">· {d.period}</span></p>
-                <p className="mt-2 text-sm text-[var(--muted)]">{d.note}</p>
-              </div>
-            ))}
-          </div>
+          <Certs label="View document" items={education.map((d) => ({ id: d.id, name: d.degree, issuer: d.school, date: d.period, note: d.note, image: d.image }))} />
           <Certs items={certificates} />
         </div>
       </Sec>
@@ -146,7 +140,7 @@ export default function Portfolio({ data }) {
   );
 }
 
-function Certs({ items }) {
+function Certs({ items, label = "View certificate" }) {
   const [open, setOpen] = useState(null);
   useEffect(() => {
     const k = (e) => e.key === "Escape" && setOpen(null);
@@ -165,8 +159,9 @@ function Certs({ items }) {
           )}
           <h3 className="font-semibold">{c.name}</h3>
           <p className="text-sm text-[var(--muted)]">{c.issuer}{c.date ? ` · ${c.date}` : ""}</p>
+          {c.note && <p className="mt-1 text-sm text-[var(--muted)]">{c.note}</p>}
           <div className="mt-2 flex gap-4 text-sm">
-            {c.image && !isPdf(c.image) && <button type="button" onClick={() => setOpen(c)} className="text-[var(--b)] hover:underline">View certificate</button>}
+            {c.image && !isPdf(c.image) && <button type="button" onClick={() => setOpen(c)} className="text-[var(--b)] hover:underline">{label}</button>}
             {c.image && isPdf(c.image) && <a href={c.image} target="_blank" rel="noopener noreferrer" className="text-[var(--b)] hover:underline">View certificate (PDF) ↗</a>}
             {c.url && <a href={c.url} target="_blank" rel="noopener noreferrer" className="text-[var(--b)] hover:underline">Verify ↗</a>}
           </div>
@@ -179,5 +174,29 @@ function Certs({ items }) {
         </div>
       )}
     </div>
+  );
+}
+
+function SeeCert({ src, name }) {
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    if (!open) return;
+    const k = (e) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", k);
+    return () => window.removeEventListener("keydown", k);
+  }, [open]);
+  if (!src) return null;
+  if (/\.pdf($|\?)/i.test(src)) return <a href={src} target="_blank" rel="noopener noreferrer" className="text-sm text-[var(--b)] hover:underline">See certificate (PDF) ↗</a>;
+  return (
+    <>
+      <button type="button" onClick={() => setOpen(true)} className="text-sm text-[var(--b)] hover:underline">See certificate</button>
+      {open && createPortal(
+        <div role="dialog" aria-modal="true" aria-label={`${name} certificate`} className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4" onClick={() => setOpen(false)}>
+          <button type="button" aria-label="Close" onClick={() => setOpen(false)} className="absolute right-4 top-4 rounded-full bg-white/15 px-3 py-1 text-white">✕</button>
+          <img src={src} alt={`${name} certificate`} className="max-h-[90vh] max-w-full rounded-lg object-contain" onClick={(e) => e.stopPropagation()} />
+        </div>,
+        document.body
+      )}
+    </>
   );
 }
